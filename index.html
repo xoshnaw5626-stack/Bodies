@@ -1,1 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ROYAL</title>
 
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #090910;
+  color: white;
+  font-family: Arial, sans-serif;
+  padding-bottom: 90px;
+}
+
+header {
+  padding: 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #292536;
+}
+
+.logo {
+  color: #e6c36a;
+  font-size: 25px;
+  font-weight: bold;
+  letter-spacing: 4px;
+}
+
+.balance {
+  background: #211d2b;
+  border: 1px solid #b99a4e;
+  padding: 10px 15px;
+  border-radius: 20px;
+  color: #e6c36a;
+}
+
+.hero {
+  margin: 22px;
+  padding: 28px 20px;
+  border-radius: 20px;
+  background: linear-gradient(135deg,#38274f,#15121f,#252018);
+  border: 1px solid #705c39;
+}
+
+.hero h2 {
+  color: #e6c36a;
+  font-size: 26px;
+  margin-bottom: 10px;
+}
+
+.hero p {
+  color: #c5bdce;
+  line-height: 1.5;
+}
+
+.section {
+  padding: 20px;
+}
+
+.section-title {
+  font-size: 20px;
+  margin-bottom: 18px;
+  color: #e6c36a;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.card {
+  background: #171620;
+  border: 1px solid #393344;
+  border-radius: 17px;
+  overflow: hidden;
+}
+
+.thumb {
+  height: 125px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 42px;
+  background: linear-gradient(135deg,#302343,#171620);
+}
+
+.card-info {
+  padding: 13px;
+}
+
+.card-info h3 {
+  font-size: 15px;
+  margin-bottom: 9px;
+}
+
+.price {
+  color: #e6c36a;
+  font-size: 13px;
+}
+
+.buy {
+  background: linear-gradient(135deg,#c6a34e,#80612b);
+  color: #100d08;
+  border: none;
+  padding: 9px;
+  width: 100%;
+  border-radius: 9px;
+  margin-top: 12px;
+  font-weight: bold;
+}
+
+nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: #12111a;
+  border-top: 1px solid #393344;
+  display: flex;
+  justify-content: space-around;
+  padding: 15px 5px;
+}
+
+nav button {
+  background: none;
+  border: none;
+  color: #aaa4b5;
+  font-size: 12px;
+}
+
+nav button.active {
+  color: #e6c36a;
+}
+
+nav span {
+  display: block;
+  font-size: 21px;
+  margin-bottom: 5px;
+}
+
+.page {
+  display: none;
+}
+
+.page.active {
+  display: block;
+}
+
+.empty {
+  text-align: center;
+  padding: 50px 15px;
+  color: #aaa4b5;
+}
+
+.profile-box {
+  background: #171620;
+  border: 1px solid #393344;
+  border-radius: 18px;
+  padding: 25px;
+  text-align: center;
+  line-height: 2;
+}
+
+.avatar {
+  font-size: 55px;
+  margin-bottom: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">♛ ROYAL</div>
+  <div class="balance">💎 0.00</div>
+</header>
+
+<div id="home" class="page active">
+
+  <div class="hero">
+    <h2>Welcome to ROYAL</h2>
+    <p>Discover exclusive photos, videos and premium collections.</p>
+  </div>
+
+  <div class="section">
+    <h2 class="section-title">Explore Collections</h2>
+
+    <div class="grid">
+
+      <div class="card" onclick="showPage('photos')">
+        <div class="thumb">🖼️</div>
+        <div class="card-info">
+          <h3>Photos</h3>
+          <div class="price">Explore Collection</div>
+        </div>
+      </div>
+
+      <div class="card" onclick="showPage('videos')">
+        <div class="thumb">🎬</div>
+        <div class="card-info">
+          <h3>Videos</h3>
+          <div class="price">Explore Collection</div>
+        </div>
+      </div>
+
+      <div class="card" onclick="showPage('premium')">
+        <div class="thumb">💎</div>
+        <div class="card-info">
+          <h3>Premium</h3>
+          <div class="price">Exclusive Content</div>
+        </div>
+      </div>
+
+      <div class="card" onclick="showPage('wallet')">
+        <div class="thumb">👑</div>
+        <div class="card-info">
+          <h3>My Wallet</h3>
+          <div class="price">Your Balance</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div id="photos" class="page">
+  <div class="section">
+    <h2 class="section-title">🖼️ Photo Collection</h2>
+    <div class="empty">Photo collection will appear here.</div>
+  </div>
+</div>
+
+<div id="videos" class="page">
+  <div class="section">
+    <h2 class="section-title">🎬 Video Collection</h2>
+    <div class="empty">Video collection will appear here.</div>
+  </div>
+</div>
+
+<div id="premium" class="page">
+  <div class="section">
+    <h2 class="section-title">💎 Premium</h2>
+    <div class="empty">Exclusive content will appear here.</div>
+  </div>
+</div>
+
+<div id="wallet" class="page">
+  <div class="section">
+    <h2 class="section-title">💰 My Wallet</h2>
+    <div class="profile-box">
+      <h2>💎 0.00</h2>
+      <p>Your balance</p>
+      <p>Payment methods will be available here.</p>
+    </div>
+  </div>
+</div>
+
+<div id="profile" class="page">
+  <div class="section">
+    <h2 class="section-title">👤 My Profile</h2>
+    <div class="profile-box">
+      <div class="avatar">👤</div>
+      <h2>ROYAL Member</h2>
+      <p>Welcome to ROYAL</p>
+    </div>
+  </div>
+</div>
+
+<nav>
+  <button class="active" onclick="showPage('home',this)">
+    <span>⌂</span>Home
+  </button>
+
+  <button onclick="showPage('photos',this)">
+    <span>🖼️</span>Photos
+  </button>
+
+  <button onclick="showPage('videos',this)">
+    <span>🎬</span>Videos
+  </button>
+
+  <button onclick="showPage('wallet',this)">
+    <span>💰</span>Wallet
+  </button>
+
+  <button onclick="showPage('profile',this)">
+    <span>👤</span>Profile
+  </button>
+</nav>
+
+<script>
+function showPage(page, button) {
+
+  document.querySelectorAll('.page').forEach(p => {
+    p.classList.remove('active');
+  });
+
+  document.getElementById(page).classList.add('active');
+
+  document.querySelectorAll('nav button').forEach(b => {
+    b.classList.remove('active');
+  });
+
+  if(button) {
+    button.classList.add('active');
+  }
+}
+</script>
+
+</body>
+      </html>
